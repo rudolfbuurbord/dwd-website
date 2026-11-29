@@ -2647,7 +2647,7 @@ html, body { overflow-x: clip; }
     show('laden');
     loadTimers.forEach(clearTimeout); loadTimers = [];
     $('#ldnot').hidden = true;
-    if (!quick && !leadSent() && !OWNER && REAL.status !== 'ready') loadTimers.push(setTimeout(function () { if (cur === 'laden' && !leadSent()) { var n = $('#ldnot'); n.hidden = false; try { n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {} } }, 12000));
+    if (!quick && !leadSent() && !OWNER && REAL.status !== 'ready') $('#ldnot').hidden = false;   // direct tonen: niet wachten op 12 seconden
     var items = $$('#stg li'), t = 0;
     if (ja && !factsDone) { Promise.race([factsP, new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { startBuild(total); }); } else startBuild(total);
     loadTimers.push(setTimeout(function () { $('#lbi').style.transition = 'width ' + (total / 1000) + 's linear'; $('#lbi').style.width = '100%'; }, 60));
