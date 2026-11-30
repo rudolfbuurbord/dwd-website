@@ -354,6 +354,16 @@ body.hasbar { padding-top: 56px; }
 .cap2 { color: var(--muted); font-size: .84rem; max-width: 40ch; margin: 16px auto 0; }
 
 .sec { margin-top: 84px; }
+.gs .t { max-width: 18ch; margin-inline: auto; text-align: center; }
+.gs .kick { display: block; text-align: center; }
+.gs-card { max-width: 520px; margin: 26px auto 0; display: grid; gap: 4px; padding: 22px; border-radius: 26px; border: 1px solid var(--line-2); background: rgba(255,255,255,.035); }
+.gs-card .lbl small { font-weight: 600; opacity: .6; text-transform: none; letter-spacing: 0; }
+.gs-card .btn { margin-top: 12px; width: 100%; justify-content: center; }
+.gs-card .fine { margin-top: 10px; }
+.gs-or { text-align: center; margin-top: 18px; }
+.pk-cta { text-align: center; margin: 18px 0 6px; } .pk-cta .btn { width: 100%; justify-content: center; text-decoration: none; }
+.pr1 { margin: 4px 0 10px; font-weight: 800; font-size: 1.05rem; color: var(--fg); }
+.gs .intro { text-align: center; max-width: 46ch; }
 .sec h3.t { font: 900 clamp(1.9rem, 6.4vw, 3rem)/1 var(--f-d); letter-spacing: -.04em; text-wrap: balance; }
 .sec .kick { display: block; font: 700 .8rem/1 var(--f-b); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
 .sec .intro { color: var(--soft); margin-top: 14px; max-width: 54ch; }
@@ -556,6 +566,9 @@ html, body { overflow-x: clip; }
 .ldnot input:focus { outline: 0; border-color: var(--fg); }
 .ldnot input.err { border-color: var(--bad); }
 .ldnot .btn { grid-column: 1 / -1; height: 52px; font-size: 1rem; }
+.ldnot .ldwa { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; height: 52px; border-radius: 99px; text-decoration: none; background: #25D366; color: #06210F; font: 800 1rem/1 var(--f-b); }
+.ldnot .ldwa:hover { filter: brightness(1.06); }
+.ldnot .ldor { text-align: center; margin-top: 6px; }
 .ldnot small { font-size: .8rem; opacity: .65; }
 .ldnot #ln-err { color: var(--bad); opacity: 1; }
 .ldnot #ln-err:empty { display: none; }
@@ -1315,11 +1328,13 @@ html, body { overflow-x: clip; }
           <div class="lbar" aria-hidden="true"><i id="lbi"></i></div>
           <form class="ldnot" id="ldnot" hidden novalidate>
             <b>Liever niet wachten?</b>
-            <span>Laat je e-mailadres achter. Zodra je website klaar is, mailen we je de link.</span>
+            <span>Kies hoe je je demo wilt ontvangen: per WhatsApp of per e-mail.</span>
+            <a class="ldwa" id="ldWa" href="https://wa.me/31616190902" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>WhatsApp mij de demo</a>
+            <small class="ldor">of laat je e-mailadres achter</small>
             <div class="ldrow">
               <input id="ln-vn" type="text" autocomplete="given-name" placeholder="Voornaam" maxlength="40" aria-label="Voornaam">
               <input id="ln-em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jij@bedrijf.nl" maxlength="160" aria-label="E-mailadres">
-              <button class="btn" type="submit" id="ln-go">Mail me de link</button>
+              <button class="btn ghost" type="submit" id="ln-go">Mail mij de link</button>
             </div>
             <small id="ln-err" role="alert"></small>
             <small class="ln-fine">We mailen je alleen de link naar je ontwerp, één keer. <a href="/privacyverklaring" target="_blank" rel="noopener">Privacy</a>.</small>
@@ -1333,7 +1348,7 @@ html, body { overflow-x: clip; }
           <div>
             <h2 class="q rv-big" id="h-onthulling">gefeliciteerd, <span class="grad-t" id="rv-naam">naam</span>!</h2>
             <p class="rv-lead">Je nieuwe website staat klaar. Bekijk hem hieronder.</p>
-            <p class="sub">Dit is een eerste ontwerp. Alles is aanpasbaar om hem helemaal naar jouw smaak te maken. Dat bespreken we samen nadat je je ontwerp hebt gereserveerd.</p>
+            <p class="sub">Dit is een eerste ontwerp. Alles is aanpasbaar om hem helemaal naar jouw smaak te maken. Dat bespreken we samen in een kort, vrijblijvend gesprek.</p>
             <div class="stars" aria-label="Gemiddeld 5,0 uit 5 Google-reviews"><b aria-hidden="true">★★★★★</b>Gemiddeld 5,0 uit 5 Google-reviews</div>
           </div>
         </div>
@@ -1341,8 +1356,8 @@ html, body { overflow-x: clip; }
         <div class="sec"><span class="kick">Zo werkt het</span><h3 class="t">in drie stappen naar jouw website</h3>
           <div class="rv-steps">
             <div class="rv-step"><span class="n">1</span><h4>Bekijk je demo</h4><p>Klik op de grote witte knop om je voorbeeld live in je browser te bekijken. Zo krijg je een goed beeld van wat er mogelijk is.</p></div>
-            <div class="rv-step"><span class="n">2</span><h4>Reserveer je ontwerp</h4><p>Vind je het ontwerp mooi? Dan bewaren wij het, om het samen met jou helemaal naar je smaak in te richten.</p></div>
-            <div class="rv-step"><span class="n">3</span><h4>Contact</h4><p>Na het reserveren nemen we binnen 24 uur contact met je op om jou en je bedrijf te leren kennen. Zo bouwen we iets dat 100% bij je past. We werken met een 100% tevredenheidsgarantie.</p></div>
+            <div class="rv-step"><span class="n">2</span><h4>Vraag een gesprek aan</h4><p>Laat je naam en nummer achter. We bellen je binnen 1 uur (ma t/m vr 9:00 tot 21:00) om je ontwerp vrijblijvend te bespreken.</p></div>
+            <div class="rv-step"><span class="n">3</span><h4>Jouw website live</h4><p>Vind je het mooi? Dan richten we hem samen helemaal naar je smaak in. Binnen 48 uur na je akkoord op ontwerp en teksten staat hij live. We werken met een 100% tevredenheidsgarantie.</p></div>
           </div>
           <div class="rv-prom">
             <div><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></span><b>Niet goed? Geld terug.</b></div>
@@ -1355,8 +1370,21 @@ html, body { overflow-x: clip; }
           <p class="intro" style="margin-inline:auto">Scroll er zelf doorheen en tik op het menu. Zo ziet hij er op een telefoon uit.</p>
           <div class="dvsw" role="group" aria-label="Kies weergave"><button type="button" data-dev="m" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Telefoon</button><button type="button" data-dev="d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2 19.5h20"/></svg>Laptop</button></div>
           <div class="rv-phone" id="phHost" style="margin-top:22px"></div>
-          <div class="rv-btns"><button class="btn" type="button" data-cta>Ja, maak dit voor mij <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></button><button class="btn ghost" type="button" id="adjust">Kleuren aanpassen</button></div>
+          <div class="rv-btns"><button class="btn" type="button" id="toGesprek">Bespreek mijn website <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></button><button class="btn ghost" type="button" id="adjust">Kleuren aanpassen</button></div>
           <p class="cap2" style="text-align:center">Ontwerpvoorbeeld met voorbeeldteksten. Je eigen teksten, foto's en logo regelen we samen.</p>
+        </div>
+
+        <div class="sec gs" id="gesprek"><span class="kick">Vrijblijvend</span><h3 class="t">wil je je nieuwe website vrijblijvend bespreken?</h3>
+          <p class="intro" style="margin-inline:auto">We bellen je binnen 1 uur (ma t/m vr 9:00 tot 21:00). Daarbuiten bellen we je de volgende werkdag vanaf 9:00.</p>
+          <form class="gs-card" id="gsForm" novalidate>
+            <label class="fld" id="gf-vn"><span class="lbl">Voornaam</span><span class="in"><input id="gvn" type="text" autocomplete="given-name" maxlength="30" placeholder="Bijvoorbeeld Mark"></span><p class="msg" id="ge-vn" role="alert"></p></label>
+            <label class="fld" id="gf-tel"><span class="lbl">Mobiel nummer</span><span class="in"><input id="gtel" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="06 12 34 56 78"></span><p class="msg" id="ge-tel" role="alert"></p></label>
+            <label class="fld" id="gf-mail"><span class="lbl">E-mailadres <small>(optioneel)</small></span><span class="in"><input id="gmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="naam@bedrijf.nl"></span><p class="msg" id="ge-mail" role="alert"></p></label>
+            <button class="btn" id="gsBtn" type="submit">Verstuur aanvraag <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></button>
+            <p class="msg" id="gsErr" role="alert" style="margin-left:0"></p>
+            <p class="fine">Gratis en vrijblijvend. We gebruiken je gegevens alleen om je te bellen over je website, zie onze <a href="/privacyverklaring" target="_blank" rel="noopener">privacyverklaring</a>.</p>
+          </form>
+          <p class="gs-or"><a class="wa" id="gsWa" href="https://wa.me/31616190902" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>Liever appen? Stuur ons een WhatsApp</a></p>
         </div>
 
         <div class="sec"><span class="kick">Prijs</span><h3 class="t">één pagina, alles geregeld</h3>
@@ -1364,19 +1392,10 @@ html, body { overflow-x: clip; }
             <div class="plan-c pop" id="q4"><span class="flag" id="q4flag">Tijdelijke Q4-actie!</span>
               <h4>Jouw nieuwe website (1 pagina)</h4>
               <div class="pr"><span id="q4new">€399</span><small>eenmalig, excl. btw</small></div>
+              <p class="pr1">voor een website van 1 pagina</p>
               <p class="pm">+ €30 per maand, excl. btw, voor hosting en onderhoud. Maandelijks opzegbaar.</p>
               <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Ontwerp op maat, in jouw stijl</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Teksten en beeldkeuze verzorgen wij</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Basis-SEO voor Google</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Reviews van je klanten op je website</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Offertekaart, zodat bezoekers direct een offerte aanvragen</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>WhatsApp-knop op je website</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Animaties die je website levendig maken</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Geoptimaliseerd voor mobiel, iPad, laptop en desktop</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Live binnen 48 uur na je akkoord op ontwerp en teksten</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>100% tevredenheidsgarantie: niet goed, dan krijg je het eenmalige bedrag terug</li></ul>
-              <form class="rsv" id="rsvForm" novalidate>
-                <b class="rsv-h">Reserveer je ontwerp voor €4,99</b>
-                <p class="rsv-s">Vul je gegevens in, daarna betaal je veilig via Mollie.</p>
-                <p class="rsv-note" id="rsvNote" role="status" hidden></p>
-                <label class="fld" id="rf-vn"><span class="lbl">Voornaam</span><span class="in"><input id="rvn" type="text" autocomplete="given-name" maxlength="30" placeholder="Bijvoorbeeld Mark"></span><p class="msg" id="re-vn" role="alert"></p></label>
-                <label class="fld" id="rf-tel"><span class="lbl">Mobiel nummer</span><span class="in"><input id="rtel" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="06 12 34 56 78"></span><span class="hint">We bellen je op dit nummer om je ontwerp door te nemen.</span><p class="msg" id="re-tel" role="alert"></p></label>
-                <label class="fld" id="rf-mail"><span class="lbl">E-mailadres</span><span class="in"><input id="rmail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="naam@bedrijf.nl"></span><span class="hint">Hier sturen we je bevestiging en de link naar je ontwerp heen.</span><p class="msg" id="re-mail" role="alert"></p></label>
-                <button class="btn off" id="reserveBtn" type="submit" aria-disabled="true"><span id="rsvLbl">Vul eerst je gegevens in</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></button>
-                <p class="msg" id="rsvErr" role="alert" style="margin-left:0"></p>
-              </form>
-              <p class="fine">Je reserveert veilig via Mollie voor €4,99 (incl. btw). Daarmee bewaren we je ontwerp en nemen we binnen 24 uur contact met je op. Reserveer je niet, dan verwijderen we je ontwerp na 7 dagen. We gebruiken je gegevens alleen om je te bellen en je bevestiging te sturen, zie onze <a href="/privacyverklaring" target="_blank" rel="noopener">privacyverklaring</a>.</p>
+              <p class="pk-cta"><a class="btn" href="#gesprek" id="pkGesprek">Bespreek je website vrijblijvend</a></p>
               <p class="fine" id="dealterms">Tijdelijke Q4-actie: €399 eenmalig (excl. btw) voor je website van 1 pagina, geldig t/m 31 december 2026.</p>
               <span id="q4end" aria-hidden="true" style="display:block;height:1px"></span>
             </div>
@@ -1401,7 +1420,7 @@ html, body { overflow-x: clip; }
         <div class="bar"><button class="btn" type="button" id="go-contact">Bel me over mijn website <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.5V11"/></svg></button>
           <p class="fine">We bellen je één keer om je ontwerp door te nemen. Je gegevens gebruiken we alleen daarvoor. Lees onze <a href="/privacyverklaring" target="_blank" rel="noopener">privacyverklaring</a>.</p></div>
         <details class="priv"><summary>Wat doen we met je gegevens?</summary><p>We gebruiken je naam en nummer alleen om je te bellen over je website. We geven ze niet door aan anderen en verwijderen ze op verzoek. Mail naar info@dewebsitedokters.nl als je dat wilt.</p></details>
-        <p style="margin-top:18px"><a class="wa" href="https://wa.me/31616091507" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>Liever appen? Stuur ons een bericht</a></p>
+        <p style="margin-top:18px"><a class="wa" href="https://wa.me/31616190902" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>Liever appen? Stuur ons een bericht</a></p>
       </section>
 
       <section class="step" data-s="klaar" tabindex="-1" aria-labelledby="h-klaar">
@@ -1420,7 +1439,7 @@ html, body { overflow-x: clip; }
           <li><b>We bellen je</b><span id="k-s2">Een kort gesprek om je ontwerp door te nemen.</span></li>
           <li><b>Jouw website gaat live</b><span>Vind je het mooi? Dan maken we hem af en staat hij binnen 48 uur na je akkoord op ontwerp en teksten live.</span></li>
         </ol>
-        <div class="call"><div><b>+31 6 1609 1507</b><small>Hier bellen we vandaan. Sla het nummer op, dan weet je wie er belt.</small></div><button type="button" id="copynr">Kopieer</button></div>
+        <div class="call"><div><b>+31 6 1619 0902</b><small>Hier bellen we vandaan. Sla het nummer op, dan weet je wie er belt.</small></div><button type="button" id="copynr">Kopieer</button></div>
         
         <div class="bar"><button class="btn ghost" type="button" id="restart">Opnieuw proberen</button></div>
       </section>
@@ -1428,7 +1447,7 @@ html, body { overflow-x: clip; }
   </div>
   <footer class="lf">
     <span>De Website Dokters · Enschede · KvK 74617079 · BTW-ID NL002426495B04</span>
-    <span><a href="tel:+31616091507">+31 6 1609 1507</a> · <a href="mailto:info@dewebsitedokters.nl">info@dewebsitedokters.nl</a></span>
+    <span><a href="tel:+31616190902">+31 6 1619 0902</a> · <a href="mailto:info@dewebsitedokters.nl">info@dewebsitedokters.nl</a></span>
     <nav aria-label="Juridisch"><a href="/algemene-voorwaarden">Algemene voorwaarden</a><a href="/privacyverklaring">Privacyverklaring</a><a href="/cookiebeleid">Cookiebeleid</a></nav>
   </footer>
 </div>
@@ -1446,7 +1465,7 @@ html, body { overflow-x: clip; }
   var DEMO = false;
   var SLOTS = null; // echte stand uit dwd_slots_week(): 10 per week, elke betaalde reservering haalt er 1 af
   var CRM_WEBHOOK = '';
-  var CALL_NR = '+31 6 1609 1507';
+  var CALL_NR = '+31 6 1619 0902';
   var LOAD_SCALE = 1; // 1 = echte duur van het laadscherm (ca. 25 sec); lager = sneller (alleen voor tests)
 
   var IC = {
@@ -1505,8 +1524,8 @@ html, body { overflow-x: clip; }
   var LIVE = { snel: 'Zo snel mogelijk', maand: 'Binnen een maand', orient: 'Ik oriënteer me nog' };
   var BESLIS = { zelf: 'Ja, ik beslis', samen: 'Samen met iemand anders', info: 'Ik verzamel info voor iemand anders' };
   var HOURS = { // kantooruren per dag (0 = zondag): [open, dicht] of null. Pas hier aan.
-    w: [null, [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], [10, 14]],
-    tekst: 'ma t/m vr 9:00 tot 21:00, za 10:00 tot 14:00'
+    w: [null, [9, 21], [9, 21], [9, 21], [9, 21], [9, 21], null],
+    tekst: 'ma t/m vr 9:00 tot 21:00'
   };
   var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   function amsNow() {
@@ -2495,7 +2514,7 @@ html, body { overflow-x: clip; }
       go.disabled = false;
       if (st === 'blocked') {   // klojo-filter: adult, gokken of een groot merk
         $('#f-url').classList.add('err');
-        $('#e-url').innerHTML = 'We maken ontwerpen voor lokale ondernemers en het mkb. Voor <b>' + esc(S.domain) + '</b> kunnen we geen ontwerp maken. Klopt dit niet? <a class="wa" href="https://wa.me/31616091507" target="_blank" rel="noopener" style="color:inherit">App ons</a>.';
+        $('#e-url').innerHTML = 'We maken ontwerpen voor lokale ondernemers en het mkb. Voor <b>' + esc(S.domain) + '</b> kunnen we geen ontwerp maken. Klopt dit niet? <a class="wa" href="https://wa.me/31616190902" target="_blank" rel="noopener" style="color:inherit">App ons</a>.';
         REAL = { site: '', url: '', status: '' }; shake(go); track('DemoBlocked', { reden: 'domein' }); return;
       }
       if (st === 'used') {
@@ -2755,6 +2774,54 @@ html, body { overflow-x: clip; }
     setTimeout(tick, 6000);
   }
   $('#go-contact').addEventListener('click', submit);
+  /* ===== gesprek aanvragen onder de demo (vervangt reserveren voor €4,99, besluit eigenaar 30-11) ===== */
+  var WA_NR = '31616190902';
+  function demoLink() { return REAL.url || ''; }
+  function waText(kind) {
+    var link = demoLink(), naam = (S.naam || '').trim(), site = S.route === 'ja' ? (S.url || '').trim() : '';
+    if (kind === 'laden') return 'Hoi! Wil je mij mijn demo-website appen zodra hij klaar is?' + (naam ? ' Bedrijf: ' + naam + '.' : '') + (site ? ' Website: ' + site : '');
+    return 'Hoi! Ik wil graag vrijblijvend informeren over mijn demo-website' + (link ? ': ' + link : (naam ? ' voor ' + naam + '.' : '.'));
+  }
+  function waHref(kind) { return 'https://wa.me/' + WA_NR + '?text=' + encodeURIComponent(waText(kind)); }
+  function waClick(kind) { return function (e) { this.href = waHref(kind); track('Contact', { content_name: 'whatsapp-' + kind, route: S.route, branche: S.branche }); if (!OWNER) demoEv('whatsapp_' + kind); }; }
+  (function () { var w = $('#ldWa'); if (w) w.addEventListener('click', waClick('laden')); })();
+  (function () {
+    var form = $('#gsForm'); if (!form) return;
+    var F = { vn: $('#gvn'), tel: $('#gtel'), mail: $('#gmail') }, btn = $('#gsBtn'), gErr = $('#gsErr'), busy = false;
+    var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function go(e) { if (e) e.preventDefault(); var g = $('#gesprek'); if (g) { try { g.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } catch (x) { g.scrollIntoView(); } setTimeout(function () { try { F.vn.focus({ preventScroll: true }); } catch (x) {} }, 500); } }
+    var tg = $('#toGesprek'); if (tg) tg.addEventListener('click', function () { track('Contact', { step: 'cta' }); go(); });
+    var pg = $('#pkGesprek'); if (pg) pg.addEventListener('click', go);
+    var wa = $('#gsWa'); if (wa) wa.addEventListener('click', waClick('demo'));
+    ['vn', 'tel', 'mail'].forEach(function (k) { F[k].addEventListener('input', function () { $('#gf-' + k).classList.remove('err'); $('#ge-' + k).textContent = ''; gErr.textContent = ''; }); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); if (busy) return;
+      var v = { vn: F.vn.value.trim(), tel: digits(F.tel.value).slice(0, 10), mail: F.mail.value.trim() }, ok = true;
+      if (v.vn.length < 2) { $('#gf-vn').classList.add('err'); $('#ge-vn').textContent = 'Vul je voornaam in.'; ok = false; F.vn.focus(); }
+      if (!/^0[1-9]\d{8}$/.test(v.tel)) { $('#gf-tel').classList.add('err'); $('#ge-tel').textContent = 'Vul een geldig nummer in van 10 cijfers, bijvoorbeeld 06 12 34 56 78.'; if (ok) F.tel.focus(); ok = false; }
+      if (v.mail && !MAIL.test(v.mail)) { $('#gf-mail').classList.add('err'); $('#ge-mail').textContent = 'Dit e-mailadres klopt nog niet, of laat het leeg.'; if (ok) F.mail.focus(); ok = false; }
+      if (!ok) { shake(btn); return; }
+      S.vn = v.vn; S.tel = v.tel; S.moment = 'uur'; try { saveState(); } catch (x) {}
+      var lead = Object.assign({ id: Date.now().toString(36), tijd: new Date().toISOString(), voornaam: v.vn, telefoon: v.tel, email: v.mail || undefined, belmoment: 'binnen 1 uur' }, leadAnswers());
+      function done() {
+        if (!leadSent()) { leadMark(); track('Lead', { content_name: 'gesprek', route: S.route, branche: S.branche }); }
+        if (!OWNER) demoEv('contact');
+        finishKlaar();
+        var bt = belTekst('uur');
+        if (bt.open) { $('#k-mom').textContent = 'binnen 1 uur'; $('#k-sub').textContent = 'Je aanvraag is binnen. Zet je telefoon naast je, we bellen je binnen 1 uur.'; $('#k-s2').textContent = 'Een kort, vrijblijvend gesprek over je ontwerp. We bellen je binnen 1 uur.'; }
+      }
+      if (OWNER) { done(); return; }
+      busy = true; btn.classList.add('off'); gErr.textContent = '';
+      fetch(SB_URL + '/rest/v1/dwd_funnel_leads', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Prefer: 'return=minimal' },
+        body: JSON.stringify({ voornaam: lead.voornaam, telefoon: lead.telefoon, email: v.mail ? v.mail.slice(0, 120) : null, belmoment: 'binnen 1 uur', website: lead.website_url ? lead.website_url.slice(0, 253) : null, bedrijfsnaam: lead.bedrijfsnaam ? lead.bedrijfsnaam.slice(0, 120) : null, branche: lead.branche ? String(lead.branche).slice(0, 80) : null, antwoorden: Object.assign({ client_id: CLIENT || null, via: 'gesprek-na-demo' }, lead), source: 'funnel' }) })
+        .then(function (r) {
+          busy = false; btn.classList.remove('off');
+          if (r.ok) return done();
+          return r.json().then(function (j) { var m = (j && j.message) || ''; if (/al binnen/.test(m)) return done(); gErr.textContent = m && m.length < 120 ? m : 'Versturen lukte niet. Probeer het opnieuw, of app ons even.'; }, function () { gErr.textContent = 'Versturen lukte niet. Probeer het opnieuw, of app ons even.'; });
+        })
+        .catch(function () { busy = false; btn.classList.remove('off'); gErr.textContent = 'Geen verbinding. Probeer het opnieuw, of app ons even.'; });
+    });
+  })();
   [$('#vn'), tel].forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } }); });
   $('#copynr').addEventListener('click', function () {
     var b = this, done = function () { b.textContent = 'Gekopieerd'; setTimeout(function () { b.textContent = 'Kopieer'; }, 1800); };
@@ -2861,7 +2928,7 @@ html, body { overflow-x: clip; }
         .catch(function (err) {
           if (tm) clearTimeout(tm);
           busy = false; btn.disabled = false; sync();
-          gErr.textContent = (err && err.message && err.name !== 'AbortError') ? err.message : 'Het lukte niet om de betaling te starten. Probeer het zo nog eens, of bel ons op 06 1609 1507.';
+          gErr.textContent = (err && err.message && err.name !== 'AbortError') ? err.message : 'Het lukte niet om de betaling te starten. Probeer het zo nog eens, of bel ons op 06 1619 0902.';
         });
     });
     sync();
